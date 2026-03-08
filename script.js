@@ -1,66 +1,85 @@
-// ============================================
-//  script.js — Interactividad del CV
-// ============================================
+// =============================================
+//  TARJETA PERSONAL - Dylan Cárdenas Arellanes
+//  script.js
+// =============================================
 
-// --- 1. Tema claro / oscuro ---
-const themeToggle = document.getElementById('themeToggle');
+document.addEventListener('DOMContentLoaded', () => {
 
-if (localStorage.getItem('cvTheme') === 'dark') {
-  document.body.classList.add('dark');
-  themeToggle.textContent = '☀️';
-}
-
-themeToggle.addEventListener('click', () => {
-  document.body.classList.toggle('dark');
-  const isDark = document.body.classList.contains('dark');
-  themeToggle.textContent = isDark ? '☀️' : '🌙';
-  localStorage.setItem('cvTheme', isDark ? 'dark' : 'light');
-});
-
-// --- 2. Animar barras de skills al cargar ---
-window.addEventListener('load', () => {
-  // Barras de habilidades
-  document.querySelectorAll('.skill-fill').forEach(bar => {
-    const target = bar.style.width;
-    bar.style.width = '0';
-    setTimeout(() => { bar.style.width = target; }, 300);
+  // --------------------------------------------------
+  // 1. ANIMAR BARRAS DE SKILLS AL CARGAR
+  // --------------------------------------------------
+  const skillFills = document.querySelectorAll('.skill-fill');
+  skillFills.forEach(bar => {
+    const targetWidth = bar.getAttribute('data-width') + '%';
+    // Pequeño delay para que la animación sea visible
+    setTimeout(() => {
+      bar.style.width = targetWidth;
+    }, 400);
   });
 
-  // Barras de idiomas
-  document.querySelectorAll('.lang-fill').forEach(bar => {
-    const target = bar.style.width;
-    bar.style.width = '0';
-    setTimeout(() => { bar.style.width = target; }, 500);
-  });
-});
+  // --------------------------------------------------
+  // 2. TOGGLE MODO OSCURO / CLARO
+  // --------------------------------------------------
+  const themeBtn = document.getElementById('themeToggle');
+  const body = document.body;
 
-// --- 3. Hover en tarjetas de proyecto: mostrar brillo ---
-document.querySelectorAll('.project-card').forEach(card => {
-  card.addEventListener('mousemove', (e) => {
-    const rect = card.getBoundingClientRect();
-    const x = ((e.clientX - rect.left) / rect.width) * 100;
-    const y = ((e.clientY - rect.top) / rect.height) * 100;
-    card.style.background = `radial-gradient(circle at ${x}% ${y}%, var(--accent-light) 0%, var(--card-bg) 70%)`;
-  });
-  card.addEventListener('mouseleave', () => {
-    card.style.background = '';
-  });
-});
-
-// --- 4. Aparición progresiva de secciones al hacer scroll ---
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.style.opacity = '1';
-      entry.target.style.transform = 'translateY(0)';
-      observer.unobserve(entry.target);
+  themeBtn.addEventListener('click', () => {
+    body.classList.toggle('dark');
+    if (body.classList.contains('dark')) {
+      themeBtn.textContent = '☀️ Modo Claro';
+    } else {
+      themeBtn.textContent = '🌙 Modo Oscuro';
     }
   });
-}, { threshold: 0.1 });
 
-document.querySelectorAll('.section').forEach((section, i) => {
-  section.style.opacity = '0';
-  section.style.transform = 'translateY(20px)';
-  section.style.transition = `opacity 0.5s ${i * 0.1}s ease, transform 0.5s ${i * 0.1}s ease`;
-  observer.observe(section);
+  // --------------------------------------------------
+  // 3. MOSTRAR / OCULTAR LISTA DE INTERESES
+  // --------------------------------------------------
+  const toggleBtn   = document.getElementById('toggleIntereses');
+  const interesesGrid = document.getElementById('interesesGrid');
+
+  toggleBtn.addEventListener('click', () => {
+    const isHidden = interesesGrid.classList.toggle('hidden');
+    toggleBtn.textContent = isHidden ? 'Mostrar' : 'Ocultar';
+  });
+
+  // --------------------------------------------------
+  // 4. MENSAJE DINÁMICO AL PASAR EL MOUSE SOBRE LA TARJETA
+  // --------------------------------------------------
+  const card = document.getElementById('card');
+  const footerMsg = document.getElementById('footerMsg');
+  const messages = [
+    '👋 ¡Hola! Gracias por visitar mi tarjeta.',
+    '💻 Apasionado por la programación y el aprendizaje.',
+    '⚽ Fan del fútbol y del trabajo en equipo.',
+    '🎯 Buscando crecer como desarrollador.',
+    '📚 Actualmente cursando Servicio Social.',
+  ];
+  let msgIndex = 0;
+  const defaultMsg = 'Última actualización: 2026';
+
+  card.addEventListener('mouseenter', () => {
+    footerMsg.textContent = messages[msgIndex];
+    msgIndex = (msgIndex + 1) % messages.length;
+  });
+
+  card.addEventListener('mouseleave', () => {
+    footerMsg.textContent = defaultMsg;
+  });
+
+  // --------------------------------------------------
+  // 5. ANIMACIÓN DE ENTRADA DE LA TARJETA
+  // --------------------------------------------------
+  const cardWrapper = document.querySelector('.card-wrapper');
+  cardWrapper.style.opacity = '0';
+  cardWrapper.style.transform = 'translateY(24px)';
+  cardWrapper.style.transition = 'opacity .6s ease, transform .6s ease';
+
+  requestAnimationFrame(() => {
+    setTimeout(() => {
+      cardWrapper.style.opacity = '1';
+      cardWrapper.style.transform = 'translateY(0)';
+    }, 80);
+  });
+
 });
