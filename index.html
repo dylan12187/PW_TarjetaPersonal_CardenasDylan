@@ -3,193 +3,170 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CV — Dylan Cardenas</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <title>Dylan Cárdenas | Tarjeta Personal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 
-  <button class="theme-toggle" id="themeToggle" title="Cambiar tema">🌙</button>
+  <div class="card-wrapper">
+    <div class="card" id="card">
 
-  <div class="page">
-    <div class="cv">
-
-      <!-- ====== SIDEBAR ====== -->
+      <!-- SIDEBAR -->
       <aside class="sidebar">
 
-        <div class="profile">
+        <div class="avatar-box">
           <div class="avatar-ring">
-            <img
-              class="avatar"
-              src="https://api.dicebear.com/7.x/personas/svg?seed=Alex&backgroundColor=ffcb8e"
-              alt="Foto de perfil"
-            />
+            <div class="avatar-initials">DC</div>
           </div>
-          <h1 class="name">Dylan<br/>Cardenas</h1>
-          <span class="role-tag">Ingeniero en sistemas</span>
+          <div class="status-dot"></div>
         </div>
 
-        <nav class="sidebar-nav">
-          <h3 class="nav-label">Contacto</h3>
-          <ul class="contact-list">
-            <li>
-              <span class="icon">✉</span>
-              <span>cardenasdylan12@gmail.com</span>
-            </li>
-            <li>
-              <span class="icon">📱</span>
-              <span>+52 744 430 4683</span>
-            </li>
-            <li>
-              <span class="icon">📍</span>
-              <span>Guadalajara, Mexico</span>
-            </li>
-            <li>
-              <span class="icon">🔗</span>
-              <a href="https://github.com/dylan12187" target="_blank">github.com/cardenas/a>
-            </li>
-          </ul>
-        </nav>
-
-        <div class="sidebar-section">
-          <h3 class="nav-label">Educación</h3>
-          <div class="edu-item">
-            <span class="edu-year">2022 – 2026</span>
-            <p class="edu-title">Ingeniería en Sistemas</p>
-            <p class="edu-school">Universidad Tecnologico Nacional de Mexico - Campus Acapulco -</p>
-          </div>
-          <div class="edu-item">
-            <span class="edu-year">2025 – 2026</span>
-            <p class="edu-title">Ingeniería en Sistemas</p>
-            <p class="edu-school">Universidad Tecnolologico de Jalisco</p>
-          </div>
-          <div class="edu-item">
-            <span class="edu-year">2019 – 2022</span>
-            <p class="edu-title">Preparatoria </p>
-            <p class="edu-school">Preparatoria N.7</p>
-          </div>
+        <div class="sidebar-name">
+          <span>Dylan</span>
+          <span class="sidebar-lastname">Cárdenas</span>
         </div>
 
-        <div class="sidebar-section">
-          <h3 class="nav-label">Idiomas</h3>
-          <div class="lang-item">
-            <span class="lang-name">Español</span>
-            <div class="lang-bar"><div class="lang-fill" style="width:80%"></div></div>
+        <!-- EDUCACIÓN -->
+        <section class="sidebar-section">
+          <h3 class="sidebar-title">Educación</h3>
+          <div class="edu-item">
+            <span class="edu-degree">Preparatoria No. 7</span>
+            <span class="edu-meta">2019 – 2020</span>
           </div>
-          <div class="lang-item">
-            <span class="lang-name">Inglés</span>
-            <div class="lang-bar"><div class="lang-fill" style="width:33%"></div></div>
+          <div class="edu-item">
+            <span class="edu-degree">Tecnológico de Acapulco</span>
+            <span class="edu-meta">Ing. Sistemas · 2022 – 2025</span>
           </div>
-         
+          <div class="edu-item highlight-edu">
+            <span class="edu-degree">Tecnológico de Jalisco</span>
+            <span class="edu-meta">Ing. Sistemas · 2025 – 2026</span>
+          </div>
+        </section>
+
+        <!-- SKILLS -->
+        <section class="sidebar-section">
+          <h3 class="sidebar-title">Skills</h3>
+          <div class="skill-item">
+            <div class="skill-header">
+              <span>Java</span><span>40%</span>
+            </div>
+            <div class="skill-bar"><div class="skill-fill" data-width="40"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-header">
+              <span>SQL</span><span>30%</span>
+            </div>
+            <div class="skill-bar"><div class="skill-fill" data-width="30"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-header">
+              <span>Python</span><span>30%</span>
+            </div>
+            <div class="skill-bar"><div class="skill-fill" data-width="30"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-header">
+              <span>HTML &amp; CSS</span><span>30%</span>
+            </div>
+            <div class="skill-bar"><div class="skill-fill" data-width="30"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-header">
+              <span>JavaScript</span><span>10%</span>
+            </div>
+            <div class="skill-bar"><div class="skill-fill" data-width="10"></div></div>
+          </div>
+        </section>
+
+        <!-- IDIOMAS -->
+        <section class="sidebar-section">
+          <h3 class="sidebar-title">Idiomas</h3>
+          <div class="lang-row">
+            <div class="lang-circle">
+              <svg viewBox="0 0 36 36" class="lang-svg">
+                <path class="lang-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                <path class="lang-arc" stroke-dasharray="65, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+              </svg>
+              <span class="lang-pct">65%</span>
+              <span class="lang-name">Inglés</span>
+            </div>
+            <div class="lang-circle">
+              <svg viewBox="0 0 36 36" class="lang-svg">
+                <path class="lang-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                <path class="lang-arc" stroke-dasharray="100, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+              </svg>
+              <span class="lang-pct">100%</span>
+              <span class="lang-name">Español</span>
+            </div>
+          </div>
+        </section>
 
       </aside>
 
-      <!-- ====== CONTENIDO PRINCIPAL ====== -->
+      <!-- MAIN CONTENT -->
       <main class="main">
 
-        <section class="section about">
-          <h2 class="section-title"><span class="title-accent">01</span> Sobre mí</h2>
-          <p class="about-text">
-            Soy estudiante de Ingeniería en Sistemas con pasión por crear interfaces
-            limpias y funcionales. Me interesa el diseño web, la programación orientada
-            a objetos y las tecnologías modernas. Busco crecer profesionalmente
-            aportando soluciones creativas y aprendiendo en equipo.
-          </p>
-        </section>
+        <!-- HEADER -->
+        <header class="main-header">
+          <div class="header-left">
+            <h1 class="main-name">Dylan Cárdenas <span>Arellanes</span></h1>
+            <div class="badge-role">Ing. Sistemas Computacionales · 8vo Semestre</div>
+            <p class="main-bio">
+              Estudiante del Tecnológico de Jalisco, cursando servicio social.
+              Persona responsable, trabajadora y capaz de trabajar bajo presión.
+              Apasionado por la programación y con enfoque en seguir creciendo profesionalmente.
+            </p>
+          </div>
+          <div class="header-right">
+            <div class="contact-item">📍 Jalisco, México</div>
+            <div class="contact-item">🎓 Servicio Social activo</div>
+            <a href="https://github.com" class="contact-link" target="_blank">GitHub</a>
+          </div>
+        </header>
 
-        <section class="section">
-          <h2 class="section-title"><span class="title-accent">02</span> Habilidades</h2>
-          <div class="skills-grid">
-            <div class="skill-card">
-              <span class="skill-icon">🌐</span>
-              <div>
-                <p class="skill-name">HTML / CSS</p>
-                <div class="skill-bar"><div class="skill-fill" style="width:30%"></div></div>
-              </div>
-            </div>
-            <div class="skill-card">
-              <span class="skill-icon">⚡</span>
-              <div>
-                <p class="skill-name">JavaScript</p>
-                <div class="skill-bar"><div class="skill-fill" style="width:10%"></div></div>
-              </div>
-            </div>
-            <div class="skill-card">
-              <span class="skill-icon">🐍</span>
-              <div>
-                <p class="skill-name">Python</p>
-                <div class="skill-bar"><div class="skill-fill" style="width:30%"></div></div>
-              </div>
-            </div>
-            <div class="skill-card">
-              <span class="skill-icon">🗄️</span>
-              <div>
-                <p class="skill-name">SQL / MySQL</p>
-                <div class="skill-bar"><div class="skill-fill" style="width:30%"></div></div>
-              </div>
-            </div>
-            <div class="skill-card">
-              <span class="skill-icon">⚡</span>
-              <div>
-                <p class="skill-name">   Java </p>
-                <div class="skill-bar"><div class="skill-fill" style="width:60%"></div></div>
-              </div>
-            </div>
-            <div class="skill-card">
-              <span class="skill-icon">🐙</span>
-              <div>
-                <p class="skill-name">Git / GitHub</p>
-                <div class="skill-bar"><div class="skill-fill" style="width:30%"></div></div>
-              </div>
-            </div>
+        <hr class="divider" />
+
+        <!-- INTERESES -->
+        <section class="content-section">
+          <div class="section-head">
+            <h2 class="section-title">Intereses Personales</h2>
+            <button class="toggle-btn" id="toggleIntereses">Ocultar</button>
+          </div>
+          <div class="interests-grid" id="interesesGrid">
+            <div class="interest-card">⚽ Fútbol</div>
+            <div class="interest-card">💪 Deporte</div>
+            <div class="interest-card">🌐 Aprender Inglés</div>
+            <div class="interest-card">💻 Programación</div>
+            <div class="interest-card">📚 Aprendizaje continuo</div>
+            <div class="interest-card">🎯 Trabajo en equipo</div>
           </div>
         </section>
 
-        <section class="section">
-          <h2 class="section-title"><span class="title-accent">03</span> Experiencia</h2>
-          <div class="timeline">
-            <div class="timeline-item">
-              <div class="tl-dot"></div>
-              <div class="tl-content">
-                <div class="tl-header">
-                  <p class="tl-role">Desarrollador Web Jr. </p>
-                  <span class="tl-period">Ene 2024 – Jun 2024</span>
-                </div>
-                <p class="tl-company">Empresa de lentes</p>
-                <p class="tl-desc">Creacion de una pagina web de ventas de lentes </p>
-              </div>
-            </div>
-            <div class="timeline-item">
-              <div class="tl-dot"></div>
-              <div class="tl-content">
-                
-          </div>
-        </section>
-
-        <section class="section">
-          <h2 class="section-title"><span class="title-accent">04</span> Proyectos</h2>
+        <!-- PROYECTOS -->
+        <section class="content-section">
+          <h2 class="section-title">Proyectos</h2>
           <div class="projects-grid">
             <div class="project-card">
-              <p class="project-name">Tarjeta Personal Digital</p>
-              <p class="project-desc">CV interactivo en HTML, CSS y JS con modo oscuro y animaciones.</p>
-              <div class="tags">
-                <span class="project-tag">HTML</span>
-                <span class="project-tag">CSS</span>
-                <span class="project-tag">JS</span>
-              </div>
+              <h4 class="project-name">CV Personal</h4>
+              <p class="project-desc">Diseño y desarrollo de mi propio currículum vitae digital.</p>
+              <span class="project-tag">HTML · CSS</span>
             </div>
             <div class="project-card">
-              <p class="project-name">App de Tareas</p>
-              <p class="project-desc">Aplicación CRUD para gestión de pendientes con almacenamiento local.</p>
-              <div class="tags">
-                <span class="project-tag">JavaScript</span>
-                <span class="project-tag">LocalStorage</span>
-              </div>
+              <h4 class="project-name">Control Escolar</h4>
+              <p class="project-desc">Sistema de administración escolar para gestión de alumnos en primaria.</p>
+              <span class="project-tag">Java · SQL</span>
             </div>
           </div>
         </section>
+
+        <!-- FOOTER -->
+        <footer class="card-footer">
+          <button class="theme-btn" id="themeToggle">🌙 Modo Oscuro</button>
+          <p class="footer-note" id="footerMsg">Última actualización: 2026</p>
+        </footer>
 
       </main>
     </div>
